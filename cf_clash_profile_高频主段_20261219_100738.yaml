@@ -1,0 +1,371 @@
+# ==================== 大陆网络环境优化配置 (Mihomo) ====================
+mixed-port: 7890
+allow-lan: false
+bind-address: 127.0.0.1
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+keep-alive-interval: 30
+find-process-mode: strict
+external-controller: 127.0.0.1:9090
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+# 国内直连加速更新 GEO 数据库
+geodata-mode: true
+geodata-loader: memconservative
+geo-auto-update: true
+geo-update-interval: 24
+geox-url:
+  geoip: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"
+  geosite: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
+  mmdb: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb"
+
+# 大陆防DNS泄漏与国内秒开配置
+dns:
+  enable: true
+  cache-algorithm: arc
+  prefer-h3: false
+  use-hosts: true
+  use-system-hosts: true
+  listen: 127.0.0.1:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "+.localdomain"
+    - "+.example"
+    - "+.invalid"
+    - "+.localhost"
+    - "+.test"
+    - "+.home.arpa"
+    - "time.*.com"
+    - "time.*.gov"
+    - "time.*.edu.cn"
+    - "time.*.apple.com"
+    - "ntp.*.com"
+    - "*.ntp.org.cn"
+    - "pool.ntp.org"
+    - "stun.*.*"
+    - "stun.*.*.*"
+    - "localhost.ptlogin2.qq.com"
+    - "localhost.sec.qq.com"
+    - "*.msftconnecttest.com"
+    - "*.msftncsi.com"
+    - "+.music.163.com"
+    - "*.126.net"
+    - "+.y.qq.com"
+    - "+.market.xiaomi.com"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  direct-nameserver:
+    - system
+  nameserver-policy:
+    "geosite:cn,private":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+  nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    geosite:
+      - gfw
+    ipcidr:
+      - 240.0.0.0/4
+
+# 节点列表
+proxies:
+  - name: "高频主段20261219_100738-1-01 [未知 | app-base-njw3ky.page:443 | 入口25.9MB/s | 19ms]"
+    type: vless
+    server: "172.66.214.125"
+    port: 443
+    uuid: "92e8d9dc-8e3b-4f81-a278-d18c6bf1b962"
+    cipher: none
+    network: ws
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    client-fingerprint: chrome
+    servername: "app-base-njw3ky.pages.dev"
+    ws-opts:
+      path: "/ws?ip=107.189.17.141:443"
+      headers:
+        Host: "app-base-njw3ky.pages.dev"
+  - name: "高频主段20261219_100738-1-02 [未知 | vp58.cc.cd:2096 | 入口25.9MB/s | 62ms]"
+    type: vless
+    server: "172.66.214.125"
+    port: 2096
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    cipher: none
+    network: ws
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    client-fingerprint: chrome
+    servername: "vp58.cc.cd"
+    ws-opts:
+      path: "/Telegram馃嚚馃嚦+@VPNine1"
+      headers:
+        Host: "vp58.cc.cd"
+  - name: "高频主段20261219_100738-1-03 [未知 | bbbb-2eb.pages.dev:8443 | 入口25.9MB/s | 160ms]"
+    type: vless
+    server: "104.17.23.188"
+    port: 8443
+    uuid: "b940be1b-3998-45d2-bf7b-06e7b6c4987a"
+    cipher: none
+    network: ws
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    client-fingerprint: chrome
+    servername: "bbbb-2eb.pages.dev"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "bbbb-2eb.pages.dev"
+  - name: "高频主段20261219_100738-1-04 [未知 | bbbb-1dy.pages.dev:2096 | 入口25.9MB/s | 168ms]"
+    type: vless
+    server: "104.17.23.188"
+    port: 2096
+    uuid: "b940be1b-3998-45d2-bf7b-06e7b6c4987a"
+    cipher: none
+    network: ws
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    client-fingerprint: chrome
+    servername: "bbbb-1dy.pages.dev"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "bbbb-1dy.pages.dev"
+  - name: "高频主段20261219_100738-1-05 [未知 | vip.freevpn.cloudns.:8443 | 入口25.9MB/s | 171ms]"
+    type: vless
+    server: "162.159.27.130"
+    port: 8443
+    uuid: "0bb8b560-b056-4245-8b9d-231a0a78c54b"
+    cipher: none
+    network: ws
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    client-fingerprint: chrome
+    servername: "vip.freevpn.cloudns.biz"
+    ws-opts:
+      path: "/0bb8b560-b056-4245-8b9d-231a0a78c54b"
+      headers:
+        Host: "vip.freevpn.cloudns.biz"
+  - name: "高频主段20261219_100738-1-06 [未知 | 9t94roac1ew8n93sdrq.:8443 | 入口25.9MB/s | 175ms]"
+    type: vless
+    server: "104.17.23.188"
+    port: 8443
+    uuid: "386d67dc-bf88-49fd-a570-301cbb013a33"
+    cipher: none
+    network: ws
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    client-fingerprint: chrome
+    servername: "9t94roac1ew8n93sdrq.pages.dev"
+    ws-opts:
+      path: "/vl/x1qQUZWxHs5IRVeRUjz7AteYS?ed=2560fp=chrome"
+      headers:
+        Host: "9t94roac1ew8n93sdrq.pages.dev"
+  - name: "高频主段20261219_100738-1-07 [未知 | edt.sjashf.dpdns.org:2096 | 入口25.9MB/s | 177ms]"
+    type: vless
+    server: "104.17.23.188"
+    port: 2096
+    uuid: "fb5c9a88-04ff-438b-8321-9a84117d277c"
+    cipher: none
+    network: ws
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    client-fingerprint: chrome
+    servername: "edt.sjashf.dpdns.org"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "edt.sjashf.dpdns.org"
+  - name: "高频主段20261219_100738-1-08 [未知 | ttt.llmrelay.ai:2083 | 入口25.9MB/s | 178ms]"
+    type: vless
+    server: "104.17.23.188"
+    port: 2083
+    uuid: "7e70582d-8716-48f6-b394-4f4a6c6846b9"
+    cipher: none
+    network: ws
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    client-fingerprint: chrome
+    servername: "ttt.llmrelay.ai"
+    ws-opts:
+      path: "/vless-ws"
+      headers:
+        Host: "ttt.llmrelay.ai"
+
+# 策略组（lazy: false 导入即全量测延迟；interval: 60 秒高频测速；timeout: 2500ms 缩短等待）
+proxy-groups:
+  - name: "🚀 节点选择"
+    type: select
+    proxies:
+      - "⚡ 自动测速"
+      - "⚖️ 负载均衡"
+      - "🛡️ 故障自动切换"
+      - "高频主段20261219_100738-1-01 [未知 | app-base-njw3ky.page:443 | 入口25.9MB/s | 19ms]"
+      - "高频主段20261219_100738-1-02 [未知 | vp58.cc.cd:2096 | 入口25.9MB/s | 62ms]"
+      - "高频主段20261219_100738-1-03 [未知 | bbbb-2eb.pages.dev:8443 | 入口25.9MB/s | 160ms]"
+      - "高频主段20261219_100738-1-04 [未知 | bbbb-1dy.pages.dev:2096 | 入口25.9MB/s | 168ms]"
+      - "高频主段20261219_100738-1-05 [未知 | vip.freevpn.cloudns.:8443 | 入口25.9MB/s | 171ms]"
+      - "高频主段20261219_100738-1-06 [未知 | 9t94roac1ew8n93sdrq.:8443 | 入口25.9MB/s | 175ms]"
+      - "高频主段20261219_100738-1-07 [未知 | edt.sjashf.dpdns.org:2096 | 入口25.9MB/s | 177ms]"
+      - "高频主段20261219_100738-1-08 [未知 | ttt.llmrelay.ai:2083 | 入口25.9MB/s | 178ms]"
+  - name: "⚡ 自动测速"
+    type: url-test
+    url: "https://www.gstatic.com/generate_204"
+    interval: 60
+    timeout: 2500
+    tolerance: 50
+    max-failed-times: 2
+    lazy: false
+    expected-status: "204"
+    proxies:
+      - "高频主段20261219_100738-1-01 [未知 | app-base-njw3ky.page:443 | 入口25.9MB/s | 19ms]"
+      - "高频主段20261219_100738-1-02 [未知 | vp58.cc.cd:2096 | 入口25.9MB/s | 62ms]"
+      - "高频主段20261219_100738-1-03 [未知 | bbbb-2eb.pages.dev:8443 | 入口25.9MB/s | 160ms]"
+      - "高频主段20261219_100738-1-04 [未知 | bbbb-1dy.pages.dev:2096 | 入口25.9MB/s | 168ms]"
+      - "高频主段20261219_100738-1-05 [未知 | vip.freevpn.cloudns.:8443 | 入口25.9MB/s | 171ms]"
+      - "高频主段20261219_100738-1-06 [未知 | 9t94roac1ew8n93sdrq.:8443 | 入口25.9MB/s | 175ms]"
+      - "高频主段20261219_100738-1-07 [未知 | edt.sjashf.dpdns.org:2096 | 入口25.9MB/s | 177ms]"
+      - "高频主段20261219_100738-1-08 [未知 | ttt.llmrelay.ai:2083 | 入口25.9MB/s | 178ms]"
+  - name: "⚖️ 负载均衡"
+    type: load-balance
+    strategy: consistent-hashing
+    url: "https://www.gstatic.com/generate_204"
+    interval: 60
+    timeout: 2500
+    max-failed-times: 2
+    lazy: false
+    expected-status: "204"
+    proxies:
+      - "高频主段20261219_100738-1-01 [未知 | app-base-njw3ky.page:443 | 入口25.9MB/s | 19ms]"
+      - "高频主段20261219_100738-1-02 [未知 | vp58.cc.cd:2096 | 入口25.9MB/s | 62ms]"
+      - "高频主段20261219_100738-1-03 [未知 | bbbb-2eb.pages.dev:8443 | 入口25.9MB/s | 160ms]"
+      - "高频主段20261219_100738-1-04 [未知 | bbbb-1dy.pages.dev:2096 | 入口25.9MB/s | 168ms]"
+      - "高频主段20261219_100738-1-05 [未知 | vip.freevpn.cloudns.:8443 | 入口25.9MB/s | 171ms]"
+      - "高频主段20261219_100738-1-06 [未知 | 9t94roac1ew8n93sdrq.:8443 | 入口25.9MB/s | 175ms]"
+      - "高频主段20261219_100738-1-07 [未知 | edt.sjashf.dpdns.org:2096 | 入口25.9MB/s | 177ms]"
+      - "高频主段20261219_100738-1-08 [未知 | ttt.llmrelay.ai:2083 | 入口25.9MB/s | 178ms]"
+  - name: "🛡️ 故障自动切换"
+    type: fallback
+    url: "https://www.gstatic.com/generate_204"
+    interval: 60
+    timeout: 2500
+    max-failed-times: 2
+    lazy: false
+    expected-status: "204"
+    proxies:
+      - "高频主段20261219_100738-1-01 [未知 | app-base-njw3ky.page:443 | 入口25.9MB/s | 19ms]"
+      - "高频主段20261219_100738-1-02 [未知 | vp58.cc.cd:2096 | 入口25.9MB/s | 62ms]"
+      - "高频主段20261219_100738-1-03 [未知 | bbbb-2eb.pages.dev:8443 | 入口25.9MB/s | 160ms]"
+      - "高频主段20261219_100738-1-04 [未知 | bbbb-1dy.pages.dev:2096 | 入口25.9MB/s | 168ms]"
+      - "高频主段20261219_100738-1-05 [未知 | vip.freevpn.cloudns.:8443 | 入口25.9MB/s | 171ms]"
+      - "高频主段20261219_100738-1-06 [未知 | 9t94roac1ew8n93sdrq.:8443 | 入口25.9MB/s | 175ms]"
+      - "高频主段20261219_100738-1-07 [未知 | edt.sjashf.dpdns.org:2096 | 入口25.9MB/s | 177ms]"
+      - "高频主段20261219_100738-1-08 [未知 | ttt.llmrelay.ai:2083 | 入口25.9MB/s | 178ms]"
+  - name: "🤖 AI服务"
+    type: select
+    proxies:
+      - "🚀 节点选择"
+      - "⚡ 自动测速"
+      - "高频主段20261219_100738-1-01 [未知 | app-base-njw3ky.page:443 | 入口25.9MB/s | 19ms]"
+      - "高频主段20261219_100738-1-02 [未知 | vp58.cc.cd:2096 | 入口25.9MB/s | 62ms]"
+      - "高频主段20261219_100738-1-03 [未知 | bbbb-2eb.pages.dev:8443 | 入口25.9MB/s | 160ms]"
+      - "高频主段20261219_100738-1-04 [未知 | bbbb-1dy.pages.dev:2096 | 入口25.9MB/s | 168ms]"
+      - "高频主段20261219_100738-1-05 [未知 | vip.freevpn.cloudns.:8443 | 入口25.9MB/s | 171ms]"
+      - "高频主段20261219_100738-1-06 [未知 | 9t94roac1ew8n93sdrq.:8443 | 入口25.9MB/s | 175ms]"
+      - "高频主段20261219_100738-1-07 [未知 | edt.sjashf.dpdns.org:2096 | 入口25.9MB/s | 177ms]"
+      - "高频主段20261219_100738-1-08 [未知 | ttt.llmrelay.ai:2083 | 入口25.9MB/s | 178ms]"
+  - name: "📲 Telegram"
+    type: select
+    proxies:
+      - "🚀 节点选择"
+      - "⚡ 自动测速"
+      - "高频主段20261219_100738-1-01 [未知 | app-base-njw3ky.page:443 | 入口25.9MB/s | 19ms]"
+      - "高频主段20261219_100738-1-02 [未知 | vp58.cc.cd:2096 | 入口25.9MB/s | 62ms]"
+      - "高频主段20261219_100738-1-03 [未知 | bbbb-2eb.pages.dev:8443 | 入口25.9MB/s | 160ms]"
+      - "高频主段20261219_100738-1-04 [未知 | bbbb-1dy.pages.dev:2096 | 入口25.9MB/s | 168ms]"
+      - "高频主段20261219_100738-1-05 [未知 | vip.freevpn.cloudns.:8443 | 入口25.9MB/s | 171ms]"
+      - "高频主段20261219_100738-1-06 [未知 | 9t94roac1ew8n93sdrq.:8443 | 入口25.9MB/s | 175ms]"
+      - "高频主段20261219_100738-1-07 [未知 | edt.sjashf.dpdns.org:2096 | 入口25.9MB/s | 177ms]"
+      - "高频主段20261219_100738-1-08 [未知 | ttt.llmrelay.ai:2083 | 入口25.9MB/s | 178ms]"
+  - name: "🛑 广告拦截"
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+  - name: "🎯 全球直连"
+    type: select
+    proxies:
+      - DIRECT
+      - "🚀 节点选择"
+
+# 在线去广告规则集（MRS 二进制格式，国内CDN直连自动更新）
+rule-providers:
+  AWAvenue-Ads:
+    type: http
+    behavior: domain
+    format: mrs
+    path: ./ruleset/AWAvenue-Ads.mrs
+    url: "https://testingcf.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.mrs"
+    interval: 43200
+    proxy: DIRECT
+  adblock-lite:
+    type: http
+    behavior: domain
+    format: mrs
+    path: ./ruleset/adblock-lite.mrs
+    url: "https://testingcf.jsdelivr.net/gh/217heidai/adblockfilters@main/rules/adblockmihomolite.mrs"
+    interval: 43200
+    proxy: DIRECT
+
+# 大陆网络分流规则（Telegram 分流优先于 UDP 443 拦截）
+rules:
+  - IP-CIDR,91.108.4.0/22,📲 Telegram,no-resolve
+  - IP-CIDR,91.108.8.0/22,📲 Telegram,no-resolve
+  - IP-CIDR,91.108.12.0/22,📲 Telegram,no-resolve
+  - IP-CIDR,91.108.16.0/22,📲 Telegram,no-resolve
+  - IP-CIDR,91.108.56.0/22,📲 Telegram,no-resolve
+  - IP-CIDR,149.154.160.0/20,📲 Telegram,no-resolve
+  - IP-CIDR6,2001:67c:4e8::/48,📲 Telegram,no-resolve
+  - IP-CIDR6,2001:b28:f23d::/48,📲 Telegram,no-resolve
+  - GEOSITE,telegram,📲 Telegram
+  - GEOIP,telegram,📲 Telegram,no-resolve
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+  - RULE-SET,AWAvenue-Ads,🛑 广告拦截
+  - RULE-SET,adblock-lite,🛑 广告拦截
+  - GEOSITE,private,🎯 全球直连
+  - GEOIP,private,🎯 全球直连,no-resolve
+  - GEOSITE,openai,🤖 AI服务
+  - GEOSITE,youtube,🚀 节点选择
+  - GEOSITE,google,🚀 节点选择
+  - GEOSITE,gfw,🚀 节点选择
+  - GEOSITE,cn,🎯 全球直连
+  - GEOIP,CN,🎯 全球直连
+  - MATCH,🚀 节点选择
